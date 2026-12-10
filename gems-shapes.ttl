@@ -1,0 +1,603 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix gems: <https://w3id.org/gems/ontology#> .
+@prefix gs:   <https://w3id.org/gems/shapes#> .
+
+# GEMS SHACL shapes: the rules that GEMS data must follow.
+# Generated from the same spreadsheets as gems.ttl (https://w3id.org/gems/ontology). Do not edit by hand.
+# Each node shape targets one class of record. sh:Violation means the graph is built wrongly;
+# sh:Warning means a problem in the source data, such as a blank key or a value outside a plausible range.
+# Plausible ranges are checks, not limits of biology: a warning asks for a look at the value.
+
+gs:StudyShape a sh:NodeShape ;
+    sh:targetClass gems:Study ;
+    sh:property [ sh:path gems:studyId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "a study has one studyId" ] ;
+    sh:property [ sh:path gems:isOpenData ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:severity sh:Violation ; sh:message "a study has one open-data flag" ] .
+
+gs:AnimalShape a sh:NodeShape ;
+    sh:targetClass gems:Animal ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "an animal belongs to one study" ] ;
+    sh:property [ sh:path gems:animalIdentifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "an animal has one AnimalIdentifier" ] .
+
+gs:TreatmentShape a sh:NodeShape ;
+    sh:targetClass gems:Treatment ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "a Treatment belongs to one study" ] ;
+    sh:property [ sh:path gems:usesDiet ; sh:maxCount 1 ; sh:class gems:Diet ; sh:severity sh:Violation ; sh:message "a treatment uses at most one diet" ] .
+
+gs:DietShape a sh:NodeShape ;
+    sh:targetClass gems:Diet ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "a Diet belongs to one study" ] .
+
+gs:BaitPelletShape a sh:NodeShape ;
+    sh:targetClass gems:BaitPellet ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "a BaitPellet belongs to one study" ] .
+
+gs:GreenFeedUnitShape a sh:NodeShape ;
+    sh:targetClass gems:GreenFeedUnit ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "a GreenFeedUnit belongs to one study" ] .
+
+gs:RespirationChamberShape a sh:NodeShape ;
+    sh:targetClass gems:RespirationChamber ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "a RespirationChamber belongs to one study" ] .
+
+
+gs:AnimalShape a sh:NodeShape ;
+    sh:targetClass gems:Animal ;
+    rdfs:comment "Rules for the animalcharacteristics records (gems:Animal)." ;
+    sh:property [ sh:path gems:col_animalcharacteristics_AnimalIdentifier ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "AnimalIdentifier: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_AnimalIdentifier ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "AnimalIdentifier must be text" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_RadioFrequencyIdentification ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "RadioFrequencyIdentification must be text" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_Breed ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "Breed: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_Breed ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Breed must be text" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_ProductionType ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "ProductionType: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_ProductionType ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "ProductionType must be text" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_AnimalType ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "AnimalType: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_AnimalType ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "AnimalType must be text" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_BirthDate ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "BirthDate: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_BirthDate ; sh:datatype xsd:date ; sh:severity sh:Warning ; sh:message "BirthDate is not a valid date" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_Age ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "Age: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_Age ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Age is not a valid double" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_AnimalStatus ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "AnimalStatus: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_AnimalStatus ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "AnimalStatus must be text" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_Parity ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "Parity: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_Parity ; sh:datatype xsd:integer ; sh:severity sh:Warning ; sh:message "Parity is not a valid integer" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_Parity ; sh:or ( [ sh:not [ sh:datatype xsd:integer ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "15"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Parity outside 0..15" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_DaysInMilk ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "DaysInMilk: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_DaysInMilk ; sh:datatype xsd:integer ; sh:severity sh:Warning ; sh:message "DaysInMilk is not a valid integer" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_Cannulation ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "Cannulation: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_animalcharacteristics_Cannulation ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Cannulation must be text" ] .
+
+
+gs:BodyWeightObservationShape a sh:NodeShape ;
+    sh:targetClass gems:BodyWeightObservation ;
+    rdfs:comment "Rules for the bodyweight records (gems:BodyWeightObservation)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_bodyweight_AnimalIdentifier ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AnimalIdentifier: more than one value" ] ;
+    sh:property [ sh:path gems:col_bodyweight_AnimalIdentifier ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "AnimalIdentifier must be text" ] ;
+    sh:property [ sh:path gems:col_bodyweight_AnimalIdentifier ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "AnimalIdentifier is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_bodyweight_Date ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Date: more than one value" ] ;
+    sh:property [ sh:path gems:col_bodyweight_Date ; sh:datatype xsd:date ; sh:severity sh:Warning ; sh:message "Date is not a valid date" ] ;
+    sh:property [ sh:path gems:col_bodyweight_Date ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Date is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_bodyweight_BodyWeight ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "BodyWeight: more than one value" ] ;
+    sh:property [ sh:path gems:col_bodyweight_BodyWeight ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "BodyWeight is not a valid double" ] ;
+    sh:property [ sh:path gems:col_bodyweight_BodyWeight ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "30"^^xsd:double ; sh:maxInclusive "1500"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "BodyWeight outside 30..1500 kg" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:maxCount 1 ; sh:class gems:Animal ; sh:severity sh:Violation ; sh:message "gems:aboutAnimal must point at one existing Animal" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Animal link (AnimalIdentifier is blank)" ] .
+
+
+gs:MilkObservationShape a sh:NodeShape ;
+    sh:targetClass gems:MilkObservation ;
+    rdfs:comment "Rules for the milk records (gems:MilkObservation)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_milk_AnimalIdentifier ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AnimalIdentifier: more than one value" ] ;
+    sh:property [ sh:path gems:col_milk_AnimalIdentifier ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "AnimalIdentifier must be text" ] ;
+    sh:property [ sh:path gems:col_milk_AnimalIdentifier ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "AnimalIdentifier is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_milk_Date ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Date: more than one value" ] ;
+    sh:property [ sh:path gems:col_milk_Date ; sh:datatype xsd:date ; sh:severity sh:Warning ; sh:message "Date is not a valid date" ] ;
+    sh:property [ sh:path gems:col_milk_Date ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Date is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_milk_MilkingTime ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MilkingTime: more than one value" ] ;
+    sh:property [ sh:path gems:col_milk_MilkingTime ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "MilkingTime must be text" ] ;
+    sh:property [ sh:path gems:col_milk_MilkProduction ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MilkProduction: more than one value" ] ;
+    sh:property [ sh:path gems:col_milk_MilkProduction ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "MilkProduction is not a valid double" ] ;
+    sh:property [ sh:path gems:col_milk_MilkProduction ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "MilkProduction outside 0..100 kg" ] ;
+    sh:property [ sh:path gems:col_milk_MilkProtein ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MilkProtein: more than one value" ] ;
+    sh:property [ sh:path gems:col_milk_MilkProtein ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "MilkProtein is not a valid double" ] ;
+    sh:property [ sh:path gems:col_milk_MilkProtein ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0.5"^^xsd:double ; sh:maxInclusive "8"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "MilkProtein outside 0.5..8 %" ] ;
+    sh:property [ sh:path gems:col_milk_MilkFat ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MilkFat: more than one value" ] ;
+    sh:property [ sh:path gems:col_milk_MilkFat ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "MilkFat is not a valid double" ] ;
+    sh:property [ sh:path gems:col_milk_MilkFat ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0.5"^^xsd:double ; sh:maxInclusive "10"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "MilkFat outside 0.5..10 %" ] ;
+    sh:property [ sh:path gems:col_milk_MilkLactose ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MilkLactose: more than one value" ] ;
+    sh:property [ sh:path gems:col_milk_MilkLactose ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "MilkLactose is not a valid double" ] ;
+    sh:property [ sh:path gems:col_milk_MilkLactose ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "1"^^xsd:double ; sh:maxInclusive "7"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "MilkLactose outside 1..7 %" ] ;
+    sh:property [ sh:path gems:col_milk_MilkUrea ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MilkUrea: more than one value" ] ;
+    sh:property [ sh:path gems:col_milk_MilkUrea ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "MilkUrea is not a valid double" ] ;
+    sh:property [ sh:path gems:col_milk_MilkUrea ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "MilkUrea outside 0..inf mg/dL" ] ;
+    sh:property [ sh:path gems:col_milk_MilkSomaticCellCount ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MilkSomaticCellCount: more than one value" ] ;
+    sh:property [ sh:path gems:col_milk_MilkSomaticCellCount ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "MilkSomaticCellCount is not a valid double" ] ;
+    sh:property [ sh:path gems:col_milk_MilkSomaticCellCount ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "MilkSomaticCellCount outside 0..inf cells/mL" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:maxCount 1 ; sh:class gems:Animal ; sh:severity sh:Violation ; sh:message "gems:aboutAnimal must point at one existing Animal" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Animal link (AnimalIdentifier is blank)" ] .
+
+
+gs:IntakeDayObservationShape a sh:NodeShape ;
+    sh:targetClass gems:IntakeDayObservation ;
+    rdfs:comment "Rules for the intakeperday records (gems:IntakeDayObservation)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_intakeperday_AnimalIdentifier ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AnimalIdentifier: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeperday_AnimalIdentifier ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "AnimalIdentifier must be text" ] ;
+    sh:property [ sh:path gems:col_intakeperday_AnimalIdentifier ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "AnimalIdentifier is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_intakeperday_Date ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Date: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeperday_Date ; sh:datatype xsd:date ; sh:severity sh:Warning ; sh:message "Date is not a valid date" ] ;
+    sh:property [ sh:path gems:col_intakeperday_Date ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Date is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_intakeperday_DryMatterIntake ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "DryMatterIntake: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeperday_DryMatterIntake ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "DryMatterIntake is not a valid double" ] ;
+    sh:property [ sh:path gems:col_intakeperday_DryMatterIntake ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "40"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "DryMatterIntake outside 0..40 kg/d" ] ;
+    sh:property [ sh:path gems:col_intakeperday_ForageIntake ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ForageIntake: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeperday_ForageIntake ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ForageIntake is not a valid double" ] ;
+    sh:property [ sh:path gems:col_intakeperday_ForageIntake ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "ForageIntake outside 0..inf kg/d" ] ;
+    sh:property [ sh:path gems:col_intakeperday_ConcentrateIntake ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ConcentrateIntake: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeperday_ConcentrateIntake ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ConcentrateIntake is not a valid double" ] ;
+    sh:property [ sh:path gems:col_intakeperday_ConcentrateIntake ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "ConcentrateIntake outside 0..inf kg/d" ] ;
+    sh:property [ sh:path gems:col_intakeperday_GrossEnergyIntake ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "GrossEnergyIntake: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeperday_GrossEnergyIntake ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "GrossEnergyIntake is not a valid double" ] ;
+    sh:property [ sh:path gems:col_intakeperday_GrossEnergyIntake ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "GrossEnergyIntake outside 0..inf MJ/d" ] ;
+    sh:property [ sh:path gems:col_intakeperday_WaterIntake ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "WaterIntake: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeperday_WaterIntake ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "WaterIntake is not a valid double" ] ;
+    sh:property [ sh:path gems:col_intakeperday_WaterIntake ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "WaterIntake outside 0..inf L/d" ] ;
+    sh:property [ sh:path gems:col_intakeperday_FeedingTime ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FeedingTime: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeperday_FeedingTime ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "FeedingTime must be text" ] ;
+    sh:property [ sh:path gems:col_intakeperday_FeedIntakeMeasurementMethod ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FeedIntakeMeasurementMethod: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeperday_FeedIntakeMeasurementMethod ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "FeedIntakeMeasurementMethod must be text" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:maxCount 1 ; sh:class gems:Animal ; sh:severity sh:Violation ; sh:message "gems:aboutAnimal must point at one existing Animal" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Animal link (AnimalIdentifier is blank)" ] .
+
+
+gs:IntakeEventShape a sh:NodeShape ;
+    sh:targetClass gems:IntakeEvent ;
+    rdfs:comment "Rules for the intakeintraday records (gems:IntakeEvent)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_AnimalIdentifier ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AnimalIdentifier: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_AnimalIdentifier ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "AnimalIdentifier must be text" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_AnimalIdentifier ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "AnimalIdentifier is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_Date ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Date: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_Date ; sh:datatype xsd:date ; sh:severity sh:Warning ; sh:message "Date is not a valid date" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_Date ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Date is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_FeedingEventStart ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FeedingEventStart: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_FeedingEventStart ; sh:datatype xsd:time ; sh:severity sh:Warning ; sh:message "FeedingEventStart is not a valid time" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_FeedingEventStart ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "FeedingEventStart is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_FeedingEventEnd ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FeedingEventEnd: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_FeedingEventEnd ; sh:datatype xsd:time ; sh:severity sh:Warning ; sh:message "FeedingEventEnd is not a valid time" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_DryMatterIntake ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "DryMatterIntake: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_DryMatterIntake ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "DryMatterIntake is not a valid double" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_DryMatterIntake ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "DryMatterIntake outside 0..inf kg/event" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_ForageIntake ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ForageIntake: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_ForageIntake ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ForageIntake is not a valid double" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_ForageIntake ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "ForageIntake outside 0..inf kg/event" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_ConcentrateIntake ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ConcentrateIntake: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_ConcentrateIntake ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ConcentrateIntake is not a valid double" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_ConcentrateIntake ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "ConcentrateIntake outside 0..inf kg/event" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_GrossEnergyIntake ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "GrossEnergyIntake: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_GrossEnergyIntake ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "GrossEnergyIntake is not a valid double" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_GrossEnergyIntake ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "GrossEnergyIntake outside 0..inf MJ/event" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_WaterIntake ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "WaterIntake: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_WaterIntake ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "WaterIntake is not a valid double" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_WaterIntake ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "WaterIntake outside 0..inf L/event" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_FeedingTime ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FeedingTime: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_FeedingTime ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "FeedingTime must be text" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_FeedIntakeMeasurementMethod ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FeedIntakeMeasurementMethod: more than one value" ] ;
+    sh:property [ sh:path gems:col_intakeintraday_FeedIntakeMeasurementMethod ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "FeedIntakeMeasurementMethod must be text" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:maxCount 1 ; sh:class gems:Animal ; sh:severity sh:Violation ; sh:message "gems:aboutAnimal must point at one existing Animal" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Animal link (AnimalIdentifier is blank)" ] .
+
+
+gs:DigestibilityObservationShape a sh:NodeShape ;
+    sh:targetClass gems:DigestibilityObservation ;
+    rdfs:comment "Rules for the digestibility records (gems:DigestibilityObservation)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_digestibility_AnimalIdentifier ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AnimalIdentifier: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_AnimalIdentifier ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "AnimalIdentifier must be text" ] ;
+    sh:property [ sh:path gems:col_digestibility_AnimalIdentifier ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "AnimalIdentifier is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_digestibility_Date ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Date: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_Date ; sh:datatype xsd:date ; sh:severity sh:Warning ; sh:message "Date is not a valid date" ] ;
+    sh:property [ sh:path gems:col_digestibility_Date ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Date is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_digestibility_Treatment ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Treatment: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_Treatment ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Treatment must be text" ] ;
+    sh:property [ sh:path gems:col_digestibility_GrossEnergyDigestibility ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "GrossEnergyDigestibility: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_GrossEnergyDigestibility ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "GrossEnergyDigestibility is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_GrossEnergyDigestibility ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "GrossEnergyDigestibility outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_digestibility_MetabolizableEnergyDigestibility ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MetabolizableEnergyDigestibility: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_MetabolizableEnergyDigestibility ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "MetabolizableEnergyDigestibility is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_MetabolizableEnergyDigestibility ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "MetabolizableEnergyDigestibility outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_digestibility_DryMatterDigestibility ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "DryMatterDigestibility: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_DryMatterDigestibility ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "DryMatterDigestibility is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_DryMatterDigestibility ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "DryMatterDigestibility outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_digestibility_OrganicMatterDigestibility ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "OrganicMatterDigestibility: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_OrganicMatterDigestibility ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "OrganicMatterDigestibility is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_OrganicMatterDigestibility ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "OrganicMatterDigestibility outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_digestibility_CrudeProteinDigestibility ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "CrudeProteinDigestibility: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_CrudeProteinDigestibility ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "CrudeProteinDigestibility is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_CrudeProteinDigestibility ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "CrudeProteinDigestibility outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_digestibility_EtherExtractDigestibility ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "EtherExtractDigestibility: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_EtherExtractDigestibility ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "EtherExtractDigestibility is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_EtherExtractDigestibility ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "EtherExtractDigestibility outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_digestibility_NeutralDetergentFiberDigestibility ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "NeutralDetergentFiberDigestibility: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_NeutralDetergentFiberDigestibility ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "NeutralDetergentFiberDigestibility is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_NeutralDetergentFiberDigestibility ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "NeutralDetergentFiberDigestibility outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_digestibility_AcidDetergentFiberDigestibility ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AcidDetergentFiberDigestibility: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_AcidDetergentFiberDigestibility ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "AcidDetergentFiberDigestibility is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_AcidDetergentFiberDigestibility ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "AcidDetergentFiberDigestibility outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_digestibility_StarchDigestibility ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "StarchDigestibility: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_StarchDigestibility ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "StarchDigestibility is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_StarchDigestibility ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "StarchDigestibility outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_digestibility_FecalEnergy ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FecalEnergy: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_FecalEnergy ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "FecalEnergy is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_FecalEnergy ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "FecalEnergy outside 0..inf MJ/d" ] ;
+    sh:property [ sh:path gems:col_digestibility_FecalNitrogen ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FecalNitrogen: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_FecalNitrogen ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "FecalNitrogen is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_FecalNitrogen ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "FecalNitrogen outside 0..inf g/d" ] ;
+    sh:property [ sh:path gems:col_digestibility_UrineNitrogen ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "UrineNitrogen: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_UrineNitrogen ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "UrineNitrogen is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_UrineNitrogen ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "UrineNitrogen outside 0..inf g/d" ] ;
+    sh:property [ sh:path gems:col_digestibility_UrineCarbon ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "UrineCarbon: more than one value" ] ;
+    sh:property [ sh:path gems:col_digestibility_UrineCarbon ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "UrineCarbon is not a valid double" ] ;
+    sh:property [ sh:path gems:col_digestibility_UrineCarbon ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "UrineCarbon outside 0..inf g/d" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:maxCount 1 ; sh:class gems:Animal ; sh:severity sh:Violation ; sh:message "gems:aboutAnimal must point at one existing Animal" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Animal link (AnimalIdentifier is blank)" ] ;
+    sh:property [ sh:path gems:receivesTreatment ; sh:maxCount 1 ; sh:class gems:Treatment ; sh:severity sh:Violation ; sh:message "gems:receivesTreatment must point at one existing Treatment" ] ;
+    sh:property [ sh:path gems:receivesTreatment ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Treatment link (Treatment is blank)" ] .
+
+
+gs:DesignRecordShape a sh:NodeShape ;
+    sh:targetClass gems:DesignRecord ;
+    rdfs:comment "Rules for the experimentaldesign records (gems:DesignRecord)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_AnimalIdentifier ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AnimalIdentifier: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_AnimalIdentifier ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "AnimalIdentifier must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_AnimalIdentifier ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "AnimalIdentifier is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Date ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Date: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Date ; sh:datatype xsd:date ; sh:severity sh:Warning ; sh:message "Date is not a valid date" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Date ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Date is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Period ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Period: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Period ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Period must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_ExperimentalPhase ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExperimentalPhase: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_ExperimentalPhase ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "ExperimentalPhase must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_ExperimentalDesign ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExperimentalDesign: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_ExperimentalDesign ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "ExperimentalDesign must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Treatment ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Treatment: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Treatment ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Treatment must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_MethaneInhibitingFeedAdditive ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MethaneInhibitingFeedAdditive: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_MethaneInhibitingFeedAdditive ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "MethaneInhibitingFeedAdditive must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_MethaneInhibitingFeedAdditiveDose ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MethaneInhibitingFeedAdditiveDose: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_MethaneInhibitingFeedAdditiveDose ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "MethaneInhibitingFeedAdditiveDose must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_ApplicationOfFeedAdditive ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ApplicationOfFeedAdditive: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_ApplicationOfFeedAdditive ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "ApplicationOfFeedAdditive must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Housing ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Housing: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Housing ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Housing must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_FeedRegimen ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FeedRegimen: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_FeedRegimen ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "FeedRegimen must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Feeding ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Feeding: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_Feeding ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Feeding must be text" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_ExperimentalLocation ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExperimentalLocation: more than one value" ] ;
+    sh:property [ sh:path gems:col_experimentaldesign_ExperimentalLocation ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "ExperimentalLocation must be text" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:maxCount 1 ; sh:class gems:Animal ; sh:severity sh:Violation ; sh:message "gems:aboutAnimal must point at one existing Animal" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Animal link (AnimalIdentifier is blank)" ] ;
+    sh:property [ sh:path gems:receivesTreatment ; sh:maxCount 1 ; sh:class gems:Treatment ; sh:severity sh:Violation ; sh:message "gems:receivesTreatment must point at one existing Treatment" ] ;
+    sh:property [ sh:path gems:receivesTreatment ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Treatment link (Treatment is blank)" ] .
+
+
+gs:DietComponentShape a sh:NodeShape ;
+    sh:targetClass gems:DietComponent ;
+    rdfs:comment "Rules for the feedcomponents records (gems:DietComponent)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Treatment ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Treatment: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Treatment ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Treatment must be text" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Treatment ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Treatment is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Ingredients ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Ingredients: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Ingredients ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Ingredients must be text" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Ingredients ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Ingredients is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Proportion ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Proportion: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Proportion ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Proportion is not a valid double" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Proportion ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Proportion outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_OrganicMatter ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "OrganicMatter: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_OrganicMatter ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "OrganicMatter is not a valid double" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_OrganicMatter ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "OrganicMatter outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_CrudeProtein ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "CrudeProtein: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_CrudeProtein ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "CrudeProtein is not a valid double" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_CrudeProtein ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "CrudeProtein outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_EtherExtract ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "EtherExtract: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_EtherExtract ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "EtherExtract is not a valid double" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_EtherExtract ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "EtherExtract outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_NeutralDetergentFiber ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "NeutralDetergentFiber: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_NeutralDetergentFiber ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "NeutralDetergentFiber is not a valid double" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_NeutralDetergentFiber ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "NeutralDetergentFiber outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_AcidDetergentFiber ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AcidDetergentFiber: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_AcidDetergentFiber ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "AcidDetergentFiber is not a valid double" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_AcidDetergentFiber ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "AcidDetergentFiber outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Lignin ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Lignin: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Lignin ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Lignin is not a valid double" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Lignin ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Lignin outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Starch ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Starch: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Starch ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Starch is not a valid double" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_Starch ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Starch outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_AmylaseNeutralDetergentFiber ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AmylaseNeutralDetergentFiber: more than one value" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_AmylaseNeutralDetergentFiber ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "AmylaseNeutralDetergentFiber is not a valid double" ] ;
+    sh:property [ sh:path gems:col_feedcomponents_AmylaseNeutralDetergentFiber ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "AmylaseNeutralDetergentFiber outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path [ sh:inversePath gems:hasIngredient ] ; sh:maxCount 1 ; sh:class gems:Diet ; sh:severity sh:Violation ; sh:message "gems:hasIngredient must point at one existing Diet" ] ;
+    sh:property [ sh:path [ sh:inversePath gems:hasIngredient ] ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Diet link (Treatment is blank)" ] .
+
+
+gs:DietNutrientRecordShape a sh:NodeShape ;
+    sh:targetClass gems:DietNutrientRecord ;
+    rdfs:comment "Rules for the dietnutrientcomposition records (gems:DietNutrientRecord)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Date ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Date: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Date ; sh:datatype xsd:date ; sh:severity sh:Warning ; sh:message "Date is not a valid date" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Date ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Date is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Treatment ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Treatment: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Treatment ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Treatment must be text" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Treatment ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Treatment is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_ProportionForage ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ProportionForage: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_ProportionForage ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ProportionForage is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_ProportionForage ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "ProportionForage outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_ProportionConcentrate ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ProportionConcentrate: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_ProportionConcentrate ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ProportionConcentrate is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_ProportionConcentrate ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "ProportionConcentrate outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_OrganicMatter ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "OrganicMatter: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_OrganicMatter ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "OrganicMatter is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_OrganicMatter ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "OrganicMatter outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_CrudeProtein ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "CrudeProtein: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_CrudeProtein ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "CrudeProtein is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_CrudeProtein ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "CrudeProtein outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_EtherExtract ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "EtherExtract: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_EtherExtract ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "EtherExtract is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_EtherExtract ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "EtherExtract outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_NeutralDetergentFiber ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "NeutralDetergentFiber: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_NeutralDetergentFiber ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "NeutralDetergentFiber is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_NeutralDetergentFiber ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "NeutralDetergentFiber outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_AcidDetergentFiber ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AcidDetergentFiber: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_AcidDetergentFiber ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "AcidDetergentFiber is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_AcidDetergentFiber ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "AcidDetergentFiber outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Lignin ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Lignin: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Lignin ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Lignin is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Lignin ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Lignin outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Starch ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Starch: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Starch ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Starch is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_Starch ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Starch outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_GrossEnergy ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "GrossEnergy: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_GrossEnergy ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "GrossEnergy is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_GrossEnergy ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "GrossEnergy outside 0..inf MJ/kg DM" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_NeutralDetergentFiberOrganicMatter ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "NeutralDetergentFiberOrganicMatter: more than one value" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_NeutralDetergentFiberOrganicMatter ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "NeutralDetergentFiberOrganicMatter is not a valid double" ] ;
+    sh:property [ sh:path gems:col_dietnutrientcomposition_NeutralDetergentFiberOrganicMatter ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "NeutralDetergentFiberOrganicMatter outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:aboutDiet ; sh:maxCount 1 ; sh:class gems:Diet ; sh:severity sh:Violation ; sh:message "gems:aboutDiet must point at one existing Diet" ] ;
+    sh:property [ sh:path gems:aboutDiet ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Diet link (Treatment is blank)" ] .
+
+
+gs:BaitPelletComponentShape a sh:NodeShape ;
+    sh:targetClass gems:BaitPelletComponent ;
+    rdfs:comment "Rules for the greenfeedpelletcomponents records (gems:BaitPelletComponent)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_GreenFeedBaitIngredients ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "GreenFeedBaitIngredients: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_GreenFeedBaitIngredients ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "GreenFeedBaitIngredients must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_GreenFeedBaitIngredients ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "GreenFeedBaitIngredients is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_Proportion ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Proportion: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_Proportion ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Proportion is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_Proportion ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Proportion outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_OrganicMatter ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "OrganicMatter: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_OrganicMatter ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "OrganicMatter is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_OrganicMatter ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "OrganicMatter outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_CrudeProtein ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "CrudeProtein: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_CrudeProtein ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "CrudeProtein is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_CrudeProtein ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "CrudeProtein outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_EtherExtract ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "EtherExtract: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_EtherExtract ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "EtherExtract is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_EtherExtract ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "EtherExtract outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_NeutralDetergentFiber ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "NeutralDetergentFiber: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_NeutralDetergentFiber ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "NeutralDetergentFiber is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_NeutralDetergentFiber ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "NeutralDetergentFiber outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_AcidDetergentFiber ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AcidDetergentFiber: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_AcidDetergentFiber ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "AcidDetergentFiber is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_AcidDetergentFiber ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "AcidDetergentFiber outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_Starch ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Starch: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_Starch ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Starch is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedpelletcomponents_Starch ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1000"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Starch outside 0..1000 g/kg" ] ;
+    sh:property [ sh:path [ sh:inversePath gems:hasIngredient ] ; sh:maxCount 1 ; sh:class gems:BaitPellet ; sh:severity sh:Violation ; sh:message "gems:hasIngredient must point at one existing BaitPellet" ] .
+
+
+gs:GreenFeedUnitShape a sh:NodeShape ;
+    sh:targetClass gems:GreenFeedUnit ;
+    rdfs:comment "Rules for the greenfeedsettings records (gems:GreenFeedUnit)." ;
+    sh:property [ sh:path gems:col_greenfeedsettings_GreenFeedUnitIdentifier ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "GreenFeedUnitIdentifier: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_GreenFeedUnitIdentifier ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "GreenFeedUnitIdentifier must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_MaximumDropsPerVisit ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "MaximumDropsPerVisit: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_MaximumDropsPerVisit ; sh:datatype xsd:integer ; sh:severity sh:Warning ; sh:message "MaximumDropsPerVisit is not a valid integer" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_AmountPerDrop ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "AmountPerDrop: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_AmountPerDrop ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "AmountPerDrop is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_TimeBetweenDrops ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "TimeBetweenDrops: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_TimeBetweenDrops ; sh:datatype xsd:integer ; sh:severity sh:Warning ; sh:message "TimeBetweenDrops is not a valid integer" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_TimeBetweenVisits ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "TimeBetweenVisits: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_TimeBetweenVisits ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "TimeBetweenVisits is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_SharedAccessToGreenFeed ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "SharedAccessToGreenFeed: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_SharedAccessToGreenFeed ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "SharedAccessToGreenFeed must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_DailyAccessLevel ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "DailyAccessLevel: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_DailyAccessLevel ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "DailyAccessLevel must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_GasMeasurementLocation ; sh:maxCount 1 ; sh:severity sh:Warning ; sh:message "GasMeasurementLocation: more than one value (rows repeat this key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedsettings_GasMeasurementLocation ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "GasMeasurementLocation must be text" ] .
+
+
+gs:GreenFeedVisitShape a sh:NodeShape ;
+    sh:targetClass gems:GreenFeedVisit ;
+    rdfs:comment "Rules for the greenfeedrawvisitationdata records (gems:GreenFeedVisit)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_RFID ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "RFID: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_RFID ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "RFID must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_RFID ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "RFID is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Farm_Name ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Farm_Name: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Farm_Name ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Farm_Name must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_FID ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FID: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_FID ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "FID must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Start_Time ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Start_Time: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Start_Time ; sh:datatype xsd:dateTime ; sh:severity sh:Warning ; sh:message "Start_Time is not a valid dateTime" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Start_Time ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Start_Time is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_End_Time ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "End_Time: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_End_Time ; sh:datatype xsd:dateTime ; sh:severity sh:Warning ; sh:message "End_Time is not a valid dateTime" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Good_Data_Duration ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Good_Data_Duration: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Good_Data_Duration ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Good_Data_Duration must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Hour_Of_Day ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Hour_Of_Day: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Hour_Of_Day ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Hour_Of_Day is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Hour_Of_Day ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "24"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Hour_Of_Day outside 0..24 h" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_CO2_Massflow_g_d ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "CO2_Massflow_g_d: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_CO2_Massflow_g_d ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "CO2_Massflow_g_d is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_CO2_Massflow_g_d ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "CO2_Massflow_g_d outside 0..inf g/d" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_CH4_Massflow_g_d ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "CH4_Massflow_g_d: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_CH4_Massflow_g_d ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "CH4_Massflow_g_d is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_CH4_Massflow_g_d ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "1500"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "CH4_Massflow_g_d outside 0..1500 g/d" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_O2_Massflow_g_d ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "O2_Massflow_g_d: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_O2_Massflow_g_d ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "O2_Massflow_g_d is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_O2_Massflow_g_d ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "O2_Massflow_g_d outside 0..inf g/d" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_H2_Massflow_g_d ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "H2_Massflow_g_d: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_H2_Massflow_g_d ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "H2_Massflow_g_d is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_H2_Massflow_g_d ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "H2_Massflow_g_d outside 0..inf g/d" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_H2S_Massflow_g_d ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "H2S_Massflow_g_d: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_H2S_Massflow_g_d ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "H2S_Massflow_g_d is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_H2S_Massflow_g_d ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "H2S_Massflow_g_d outside 0..inf g/d" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Average_Airflow_L_s ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Average_Airflow_L_s: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Average_Airflow_L_s ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Average_Airflow_L_s is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Average_Airflow_L_s ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Average_Airflow_L_s outside 0..inf L/s" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Airflow_CF ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Airflow_CF: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Airflow_CF ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Airflow_CF is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Average_Wind_Speed_m_s ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Average_Wind_Speed_m_s: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Average_Wind_Speed_m_s ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Average_Wind_Speed_m_s is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Average_Wind_Speed_m_s ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Average_Wind_Speed_m_s outside 0..inf m/s" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Average_Wind_Direction_deg ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Average_Wind_Direction_deg: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Average_Wind_Direction_deg ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Average_Wind_Direction_deg is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Average_Wind_Direction_deg ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "360"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "Average_Wind_Direction_deg outside 0..360 degree" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Wind_CF ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Wind_CF: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Wind_CF ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Wind_CF is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Was_Interrupted ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Was_Interrupted: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Was_Interrupted ; sh:datatype xsd:boolean ; sh:severity sh:Warning ; sh:message "Was_Interrupted is not a valid boolean" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Interrupting_Tags ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Interrupting_Tags: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Interrupting_Tags ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "Interrupting_Tags must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Midpoint_Since_Last ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Midpoint_Since_Last: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Midpoint_Since_Last ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Midpoint_Since_Last is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Midpoint_Until_Next ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Midpoint_Until_Next: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Midpoint_Until_Next ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Midpoint_Until_Next is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Standard_Deviation_of_CH4_Baseline ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Standard_Deviation_of_CH4_Baseline: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Standard_Deviation_of_CH4_Baseline ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Standard_Deviation_of_CH4_Baseline is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Pipe_Temperature_deg_C ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Pipe_Temperature_deg_C: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Pipe_Temperature_deg_C ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Pipe_Temperature_deg_C is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Gas_Temperature_deg_C ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Gas_Temperature_deg_C: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedrawvisitationdata_Gas_Temperature_deg_C ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "Gas_Temperature_deg_C is not a valid double" ] ;
+    sh:property [ sh:path gems:col_greenfeedanimalcrosswalk_canonicalAnimalIdentifier ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "canonicalAnimalIdentifier: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedanimalcrosswalk_canonicalAnimalIdentifier ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "canonicalAnimalIdentifier must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedanimalcrosswalk_matchMethod ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "matchMethod: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedanimalcrosswalk_matchMethod ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "matchMethod must be text" ] ;
+    sh:property [ sh:path gems:col_greenfeedanimalcrosswalk_matchOk ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "matchOk: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedanimalcrosswalk_matchOk ; sh:datatype xsd:boolean ; sh:severity sh:Warning ; sh:message "matchOk is not a valid boolean" ] ;
+    sh:property [ sh:path gems:col_greenfeedanimalcrosswalk_inDesignWindow ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "inDesignWindow: more than one value" ] ;
+    sh:property [ sh:path gems:col_greenfeedanimalcrosswalk_inDesignWindow ; sh:datatype xsd:boolean ; sh:severity sh:Warning ; sh:message "inDesignWindow is not a valid boolean" ] ;
+    sh:property [ sh:path gems:recordedBy ; sh:maxCount 1 ; sh:class gems:GreenFeedUnit ; sh:severity sh:Violation ; sh:message "gems:recordedBy must point at one existing GreenFeedUnit" ] ;
+    sh:property [ sh:path gems:recordedBy ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no GreenFeedUnit link (FID is blank)" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:maxCount 1 ; sh:class gems:Animal ; sh:severity sh:Violation ; sh:message "gems:aboutAnimal must point at one existing Animal" ] ;
+    sh:or ( [ sh:and ( [ sh:property [ sh:path gems:col_greenfeedanimalcrosswalk_matchOk ; sh:hasValue true ] ] [ sh:property [ sh:path gems:aboutAnimal ; sh:minCount 1 ] ] ) ] [ sh:and ( [ sh:not [ sh:property [ sh:path gems:col_greenfeedanimalcrosswalk_matchOk ; sh:hasValue true ] ] ] [ sh:property [ sh:path gems:aboutAnimal ; sh:maxCount 0 ] ] ) ] ) ;
+    sh:message "gems:aboutAnimal is set exactly when matchOk is true" .
+
+
+gs:ChamberObservationShape a sh:NodeShape ;
+    sh:targetClass gems:ChamberObservation ;
+    rdfs:comment "Rules for the respirationchambermeasurement records (gems:ChamberObservation)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_AnimalIdentifier ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "AnimalIdentifier: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_AnimalIdentifier ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "AnimalIdentifier must be text" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_AnimalIdentifier ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "AnimalIdentifier is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_Date ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Date: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_Date ; sh:datatype xsd:date ; sh:severity sh:Warning ; sh:message "Date is not a valid date" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_Date ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Date is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ChamberIdentification ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ChamberIdentification: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ChamberIdentification ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "ChamberIdentification must be text" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ChamberIdentification ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "ChamberIdentification is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ChamberOpenning ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ChamberOpenning: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ChamberOpenning ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "ChamberOpenning must be text" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_TimeOfDay ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "TimeOfDay: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_TimeOfDay ; sh:datatype xsd:time ; sh:severity sh:Warning ; sh:message "TimeOfDay is not a valid time" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_TimeOfDay ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "TimeOfDay is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirTemperature ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FreshAirTemperature: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirTemperature ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "FreshAirTemperature is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirRelativeHumidity ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FreshAirRelativeHumidity: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirRelativeHumidity ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "FreshAirRelativeHumidity is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirRelativeHumidity ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "FreshAirRelativeHumidity outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirMethane ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FreshAirMethane: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirMethane ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "FreshAirMethane is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirCarbonDioxide ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FreshAirCarbonDioxide: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirCarbonDioxide ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "FreshAirCarbonDioxide is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirOxygen ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FreshAirOxygen: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirOxygen ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "FreshAirOxygen is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirOxygen ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "FreshAirOxygen outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirHydrogen ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FreshAirHydrogen: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FreshAirHydrogen ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "FreshAirHydrogen is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirTemperature ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExtractedAirTemperature: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirTemperature ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ExtractedAirTemperature is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirRelativeHumidity ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExtractedAirRelativeHumidity: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirRelativeHumidity ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ExtractedAirRelativeHumidity is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirRelativeHumidity ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "ExtractedAirRelativeHumidity outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirFlowrate ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExtractedAirFlowrate: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirFlowrate ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ExtractedAirFlowrate is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirFlowrate ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "ExtractedAirFlowrate outside 0..inf L/s" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirEmittedCarbonDioxide ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExtractedAirEmittedCarbonDioxide: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirEmittedCarbonDioxide ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ExtractedAirEmittedCarbonDioxide is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirPressure ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExtractedAirPressure: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirPressure ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ExtractedAirPressure is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirMethane ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExtractedAirMethane: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirMethane ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ExtractedAirMethane is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_MethaneEmission ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MethaneEmission: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_MethaneEmission ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "MethaneEmission is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_MethaneEmission ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "MethaneEmission outside 0..inf L/min" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirCarbonDioxde ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExtractedAirCarbonDioxde: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirCarbonDioxde ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ExtractedAirCarbonDioxde is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_CarbonDioxideEmission ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "CarbonDioxideEmission: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_CarbonDioxideEmission ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "CarbonDioxideEmission is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_CarbonDioxideEmission ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "CarbonDioxideEmission outside 0..inf L/min" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirOxygen ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExtractedAirOxygen: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirOxygen ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ExtractedAirOxygen is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirOxygen ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "ExtractedAirOxygen outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_OxygenConsumption ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "OxygenConsumption: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_OxygenConsumption ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "OxygenConsumption is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_OxygenConsumption ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "OxygenConsumption outside 0..inf L/min" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirHydrogen ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ExtractedAirHydrogen: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ExtractedAirHydrogen ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ExtractedAirHydrogen is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ChamberDifferentialPressure ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ChamberDifferentialPressure: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_ChamberDifferentialPressure ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "ChamberDifferentialPressure is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FeedBinWeight ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "FeedBinWeight: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FeedBinWeight ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "FeedBinWeight is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_FeedBinWeight ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "FeedBinWeight outside 0..inf kg" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_WaterTroughVolume ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "WaterTroughVolume: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambermeasurement_WaterTroughVolume ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "WaterTroughVolume is not a valid double" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:maxCount 1 ; sh:class gems:Animal ; sh:severity sh:Violation ; sh:message "gems:aboutAnimal must point at one existing Animal" ] ;
+    sh:property [ sh:path gems:aboutAnimal ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no Animal link (AnimalIdentifier is blank)" ] ;
+    sh:property [ sh:path gems:recordedBy ; sh:maxCount 1 ; sh:class gems:RespirationChamber ; sh:severity sh:Violation ; sh:message "gems:recordedBy must point at one existing RespirationChamber" ] ;
+    sh:property [ sh:path gems:recordedBy ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no RespirationChamber link (ChamberIdentification is blank)" ] .
+
+
+gs:ChamberCalibrationShape a sh:NodeShape ;
+    sh:targetClass gems:ChamberCalibration ;
+    rdfs:comment "Rules for the respirationchambersettings records (gems:ChamberCalibration)." ;
+    sh:property [ sh:path gems:belongsToStudy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class gems:Study ; sh:severity sh:Violation ; sh:message "every node belongs to exactly one study" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_Date ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "Date: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_Date ; sh:datatype xsd:date ; sh:severity sh:Warning ; sh:message "Date is not a valid date" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_Date ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "Date is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_ChamberIdentification ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "ChamberIdentification: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_ChamberIdentification ; sh:datatype xsd:string ; sh:severity sh:Violation ; sh:message "ChamberIdentification must be text" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_ChamberIdentification ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "ChamberIdentification is blank (part of the row key)" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_MethaneRecoveryRate ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "MethaneRecoveryRate: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_MethaneRecoveryRate ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "MethaneRecoveryRate is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_MethaneRecoveryRate ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "MethaneRecoveryRate outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_CarbonDioxideRecoveryRate ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "CarbonDioxideRecoveryRate: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_CarbonDioxideRecoveryRate ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "CarbonDioxideRecoveryRate is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_CarbonDioxideRecoveryRate ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "CarbonDioxideRecoveryRate outside 0..100 %" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_OxygenRecoveryRate ; sh:maxCount 1 ; sh:severity sh:Violation ; sh:message "OxygenRecoveryRate: more than one value" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_OxygenRecoveryRate ; sh:datatype xsd:double ; sh:severity sh:Warning ; sh:message "OxygenRecoveryRate is not a valid double" ] ;
+    sh:property [ sh:path gems:col_respirationchambersettings_OxygenRecoveryRate ; sh:or ( [ sh:not [ sh:datatype xsd:double ] ] [ sh:minInclusive "0"^^xsd:double ; sh:maxInclusive "100"^^xsd:double ] ) ; sh:severity sh:Warning ; sh:message "OxygenRecoveryRate outside 0..100 %" ] ;
+    sh:property [ sh:path gems:aboutInstrument ; sh:maxCount 1 ; sh:class gems:RespirationChamber ; sh:severity sh:Violation ; sh:message "gems:aboutInstrument must point at one existing RespirationChamber" ] ;
+    sh:property [ sh:path gems:aboutInstrument ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "no RespirationChamber link (ChamberIdentification is blank)" ] .

@@ -1,15 +1,36 @@
 {
   "title": "GEMS ontology: GreenFeed Emissions Measurement System",
   "upload_type": "dataset",
-  "description": "OWL ontology (Turtle) describing the tables of the GEMS database of enteric methane measurements made with GreenFeed systems, with the animal, diet, intake and milk records collected alongside them. Columns are mapped to public ontology terms (LHO, ATOL, ChEBI, PATO, CMO, FoodOn, ENVO, OBI, TO, LBO, NCIT) where a match exists. Ontology IRI: https://w3id.org/gems/ontology. The file holds no animal data.",
+  "description": "OWL ontology (Turtle) describing the tables of the GEMS database of enteric methane measurements made with GreenFeed systems, with the animal, diet, intake and milk records collected alongside them. 130 shared terms with definitions; each database column is a sub-property of its term. Terms are mapped to public ontology terms (LHO, ATOL, ChEBI, PATO, CMO, FoodOn, ENVO, OBI, TO, LBO, NCIT) where a match exists; observations, animals and instruments are aligned with W3C SOSA, and units link to QUDT. SHACL rules for GEMS data are included (gems-shapes.ttl). Ontology IRI: https://w3id.org/gems/ontology. The files hold no animal data.",
   "creators": [
-    {"name": "Niu, Puchun"},
-    {"name": "Zhang, Hanlu"},
-    {"name": "Hostens, Miel"}
+    {
+      "name": "Niu, Puchun"
+    },
+    {
+      "name": "Zhang, Hanlu"
+    },
+    {
+      "name": "Hostens, Miel"
+    }
   ],
   "license": "cc-by-4.0",
-  "keywords": ["ontology", "OWL", "enteric methane", "GreenFeed", "dairy cattle", "beef cattle", "livestock", "FAIR data"],
+  "keywords": [
+    "ontology",
+    "OWL",
+    "enteric methane",
+    "GreenFeed",
+    "dairy cattle",
+    "beef cattle",
+    "livestock",
+    "FAIR data",
+    "SHACL",
+    "SOSA"
+  ],
   "related_identifiers": [
-    {"identifier": "https://w3id.org/gems/ontology", "relation": "isAlternateIdentifier", "scheme": "url"}
+    {
+      "identifier": "https://w3id.org/gems/ontology",
+      "relation": "isAlternateIdentifier",
+      "scheme": "url"
+    }
   ]
 }
