@@ -6,6 +6,7 @@ The GEMS ontology describes what the tables of the GEMS database mean. GEMS (Gre
 - **Namespace:** `https://w3id.org/gems/ontology#` (prefix `gems:`)
 - **Version:** 0.3.0 (`https://w3id.org/gems/ontology/0.3.0`)
 - **DOI:** [10.5281/zenodo.24149670](https://doi.org/10.5281/zenodo.24149670) (all versions; Zenodo gives each version its own DOI too)
+- **Documentation:** https://bovi-analytics.github.io/gems-ontology/ (every class and term, with its definition)
 - **Files:** [`gems.ttl`](gems.ttl) (OWL in Turtle) and [`gems-shapes.ttl`](gems-shapes.ttl) (SHACL rules)
 - **Licence:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Creators:** Puchun Niu, Hanlu Zhang, Miel Hostens
